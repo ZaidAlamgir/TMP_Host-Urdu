@@ -21,52 +21,7 @@
             tags: ["brics", "g7", "geopolitics", "economy", "trade"],
             likes: 248,
             views: 4820,
-            svgContent: `<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a; border-radius:12px;">
-                <defs>
-                    <linearGradient id="bricsGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#f59e0b"/>
-                        <stop offset="100%" stop-color="#ef4444"/>
-                    </linearGradient>
-                    <linearGradient id="g7Grad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#38bdf8"/>
-                        <stop offset="100%" stop-color="#2563eb"/>
-                    </linearGradient>
-                </defs>
-                <text x="20" y="36" fill="#f8fafc" font-size="16" font-weight="800" font-family="sans-serif">Global GDP Share (PPP) 2026</text>
-                <text x="20" y="56" fill="#94a3b8" font-size="11" font-family="sans-serif">Source: IMF World Economic Outlook & TMP Research</text>
-                
-                <!-- BRICS+ Card -->
-                <rect x="20" y="80" width="360" height="150" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-                <circle cx="48" cy="112" r="16" fill="#f59e0b" fill-opacity="0.2"/>
-                <text x="48" y="117" text-anchor="middle" fill="#f59e0b" font-weight="900" font-size="12">B+</text>
-                <text x="75" y="116" fill="#ffffff" font-size="16" font-weight="700" font-family="sans-serif">BRICS+ Alliance</text>
-                <text x="355" y="116" text-anchor="end" fill="#f59e0b" font-size="22" font-weight="900" font-family="sans-serif">37.8%</text>
-                
-                <!-- Progress Bar -->
-                <rect x="40" y="145" width="320" height="14" rx="7" fill="#334155"/>
-                <rect x="40" y="145" width="242" height="14" rx="7" fill="url(#bricsGrad)"/>
-                
-                <text x="40" y="185" fill="#cbd5e1" font-size="12" font-family="sans-serif">Population: 3.65 Billion (45% of World)</text>
-                <text x="40" y="205" fill="#94a3b8" font-size="11" font-family="sans-serif">Global Oil Reserves: 43.2% Controlled</text>
-                
-                <!-- G7 Card -->
-                <rect x="20" y="250" width="360" height="150" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-                <circle cx="48" cy="282" r="16" fill="#38bdf8" fill-opacity="0.2"/>
-                <text x="48" y="287" text-anchor="middle" fill="#38bdf8" font-weight="900" font-size="12">G7</text>
-                <text x="75" y="286" fill="#ffffff" font-size="16" font-weight="700" font-family="sans-serif">G7 Nations</text>
-                <text x="355" y="286" text-anchor="end" fill="#38bdf8" font-size="22" font-weight="900" font-family="sans-serif">29.4%</text>
-                
-                <!-- Progress Bar -->
-                <rect x="40" y="315" width="320" height="14" rx="7" fill="#334155"/>
-                <rect x="40" y="315" width="188" height="14" rx="7" fill="url(#g7Grad)"/>
-                
-                <text x="40" y="355" fill="#cbd5e1" font-size="12" font-family="sans-serif">Population: 780 Million (9.7% of World)</text>
-                <text x="40" y="375" fill="#94a3b8" font-size="11" font-family="sans-serif">Global Financial Reserves Share: 58%</text>
-                
-                <!-- Footer Tag -->
-                <rect x="20" y="420" width="360" height="38" rx="8" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-width="1"/>
-                <text x="200" y="444" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700" font-family="sans-serif">Vector Data Chart • Verified by TMP InfoLens</text>
-            </svg>`
+            svgUrl: "/assets/infolens/svg/brics-vs-g7-gdp-2026.svg"
         },
         {
             id: "maritime-chokepoints-oil-transit",
@@ -84,46 +39,7 @@
             tags: ["oil", "transit", "hormuz", "suez", "shipping", "energy"],
             likes: 194,
             views: 3410,
-            svgContent: `<svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" style="background:#090d16; border-radius:12px;">
-                <defs>
-                    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#0284c7"/>
-                        <stop offset="100%" stop-color="#38bdf8"/>
-                    </linearGradient>
-                </defs>
-                <text x="20" y="34" fill="#ffffff" font-size="15" font-weight="800" font-family="sans-serif">Daily Crude & Fuel Flow (M bpd)</text>
-                <text x="20" y="52" fill="#64748b" font-size="11" font-family="sans-serif">Strategic maritime passages vital to world supply</text>
-                
-                <!-- Hormuz -->
-                <text x="20" y="90" fill="#e2e8f0" font-size="12" font-weight="600" font-family="sans-serif">Strait of Hormuz (Persian Gulf)</text>
-                <text x="380" y="90" text-anchor="end" fill="#f59e0b" font-weight="800" font-size="13">21.0M</text>
-                <rect x="20" y="100" width="360" height="12" rx="6" fill="#1e293b"/>
-                <rect x="20" y="100" width="310" height="12" rx="6" fill="#f59e0b"/>
-                
-                <!-- Malacca -->
-                <text x="20" y="145" fill="#e2e8f0" font-size="12" font-weight="600" font-family="sans-serif">Strait of Malacca (Indo-Pacific)</text>
-                <text x="380" y="145" text-anchor="end" fill="#38bdf8" font-weight="800" font-size="13">16.8M</text>
-                <rect x="20" y="155" width="360" height="12" rx="6" fill="#1e293b"/>
-                <rect x="20" y="155" width="248" height="12" rx="6" fill="url(#barGrad)"/>
-                
-                <!-- Bab el-Mandeb -->
-                <text x="20" y="200" fill="#e2e8f0" font-size="12" font-weight="600" font-family="sans-serif">Bab el-Mandeb (Red Sea Entrance)</text>
-                <text x="380" y="200" text-anchor="end" fill="#38bdf8" font-weight="800" font-size="13">7.2M</text>
-                <rect x="20" y="210" width="360" height="12" rx="6" fill="#1e293b"/>
-                <rect x="20" y="210" width="106" height="12" rx="6" fill="url(#barGrad)"/>
-                
-                <!-- Suez Canal -->
-                <text x="20" y="255" fill="#e2e8f0" font-size="12" font-weight="600" font-family="sans-serif">Suez Canal / SUMED Pipeline</text>
-                <text x="380" y="255" text-anchor="end" fill="#38bdf8" font-weight="800" font-size="13">6.6M</text>
-                <rect x="20" y="265" width="360" height="12" rx="6" fill="#1e293b"/>
-                <rect x="20" y="265" width="97" height="12" rx="6" fill="url(#barGrad)"/>
-                
-                <!-- Danish & Turkish Straits -->
-                <text x="20" y="310" fill="#e2e8f0" font-size="12" font-weight="600" font-family="sans-serif">Turkish Straits (Bosphorus & Dardanelles)</text>
-                <text x="380" y="310" text-anchor="end" fill="#38bdf8" font-weight="800" font-size="13">3.2M</text>
-                <rect x="20" y="320" width="360" height="12" rx="6" fill="#1e293b"/>
-                <rect x="20" y="320" width="47" height="12" rx="6" fill="url(#barGrad)"/>
-            </svg>`
+            svgUrl: "/assets/infolens/svg/maritime-chokepoints-oil-transit.svg"
         },
         {
             id: "jf17-block3-avionics-matrix",
@@ -141,56 +57,7 @@
             tags: ["jf17", "defense", "missile", "pakistan", "airforce", "radar"],
             likes: 312,
             views: 5240,
-            svgContent: `<svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" style="background:#0c1322; border-radius:12px;">
-                <defs>
-                    <radialGradient id="radarPing" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.6"/>
-                        <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-                    </radialGradient>
-                </defs>
-                <text x="20" y="34" fill="#34d399" font-size="15" font-weight="800" font-family="monospace">SYSTEM MATRIX // JF-17 BLOCK III</text>
-                <text x="20" y="52" fill="#64748b" font-size="11" font-family="sans-serif">4.5+ Generation Multi-Role Combat Fighter</text>
-                
-                <!-- Fighter Jet Wireframe Outline -->
-                <path d="M 200 80 L 210 130 L 245 190 L 330 240 L 315 255 L 225 240 L 225 290 L 255 330 L 240 340 L 200 325 L 160 340 L 145 330 L 175 290 L 175 240 L 85 255 L 70 240 L 155 190 L 190 130 Z" 
-                      fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
-                
-                <!-- Nose Radome Pulse -->
-                <circle cx="200" cy="80" r="18" fill="url(#radarPing)"/>
-                <circle cx="200" cy="80" r="4" fill="#34d399"/>
-                
-                <!-- Spec Cards Overlay -->
-                <!-- 1. Radar -->
-                <rect x="20" y="120" width="120" height="52" rx="8" fill="#1e293b" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
-                <text x="28" y="138" fill="#38bdf8" font-size="10" font-weight="700">KLJ-7A AESA</text>
-                <text x="28" y="152" fill="#e2e8f0" font-size="11" font-weight="600">Range: 170 km</text>
-                <text x="28" y="164" fill="#94a3b8" font-size="9">Track: 15 Targets</text>
-                
-                <!-- 2. BVR Missiles -->
-                <rect x="260" y="120" width="120" height="52" rx="8" fill="#1e293b" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
-                <text x="268" y="138" fill="#f59e0b" font-size="10" font-weight="700">FA'AZ / PL-15</text>
-                <text x="268" y="152" fill="#e2e8f0" font-size="11" font-weight="600">BVR Reach: 145+ km</text>
-                <text x="268" y="164" fill="#94a3b8" font-size="9">Dual-Pulse Motor</text>
-                
-                <!-- 3. Cockpit & HMD -->
-                <rect x="20" y="270" width="120" height="52" rx="8" fill="#1e293b" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
-                <text x="28" y="288" fill="#a855f7" font-size="10" font-weight="700">AVIONICS SUITE</text>
-                <text x="28" y="302" fill="#e2e8f0" font-size="11" font-weight="600">HMD / NVG Helmet</text>
-                <text x="28" y="314" fill="#94a3b8" font-size="9">Fly-by-Wire (FBW)</text>
-                
-                <!-- 4. Electronic Warfare -->
-                <rect x="260" y="270" width="120" height="52" rx="8" fill="#1e293b" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
-                <text x="268" y="288" fill="#10b981" font-size="10" font-weight="700">EW & DEFENSE</text>
-                <text x="268" y="302" fill="#e2e8f0" font-size="11" font-weight="600">Internal Jammer</text>
-                <text x="268" y="314" fill="#94a3b8" font-size="9">MAWS 360° Detect</text>
-                
-                <!-- Bottom Stat Bar -->
-                <rect x="20" y="375" width="360" height="65" rx="10" fill="#131e33" stroke="#1e293b"/>
-                <text x="35" y="400" fill="#cbd5e1" font-size="11" font-weight="600">Top Speed: Mach 1.6</text>
-                <text x="35" y="422" fill="#94a3b8" font-size="10">Combat Radius: 1,350 km</text>
-                <text x="220" y="400" fill="#cbd5e1" font-size="11" font-weight="600">Service Ceiling: 55,000 ft</text>
-                <text x="220" y="422" fill="#94a3b8" font-size="10">Hardpoints: 8 Weapon Stations</text>
-            </svg>`
+            svgUrl: "/assets/infolens/svg/jf17-block3-avionics-matrix.svg"
         },
         {
             id: "renewable-energy-capacity-expansion",
@@ -208,60 +75,7 @@
             tags: ["solar", "wind", "climate", "energy", "renewables", "green"],
             likes: 178,
             views: 2980,
-            svgContent: `<svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg" style="background:#091b18; border-radius:12px;">
-                <defs>
-                    <linearGradient id="greenArea" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.5"/>
-                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>
-                    </linearGradient>
-                </defs>
-                <text x="20" y="34" fill="#34d399" font-size="15" font-weight="800" font-family="sans-serif">Annual Renewable Additions (GW)</text>
-                <text x="20" y="52" fill="#6ee7b7" font-size="11" font-family="sans-serif">Steep trajectory toward 2030 net-zero targets</text>
-                
-                <!-- Grid Lines -->
-                <line x1="40" y1="90" x2="370" y2="90" stroke="#134e48" stroke-dasharray="3,3"/>
-                <text x="25" y="94" fill="#5eead4" font-size="9">600</text>
-                
-                <line x1="40" y1="150" x2="370" y2="150" stroke="#134e48" stroke-dasharray="3,3"/>
-                <text x="25" y="154" fill="#5eead4" font-size="9">400</text>
-                
-                <line x1="40" y1="210" x2="370" y2="210" stroke="#134e48" stroke-dasharray="3,3"/>
-                <text x="25" y="214" fill="#5eead4" font-size="9">200</text>
-                
-                <!-- Area Fill -->
-                <polygon points="50,225 105,200 160,175 215,145 270,118 325,96 325,260 50,260" fill="url(#greenArea)"/>
-                
-                <!-- Trend Line -->
-                <polyline points="50,225 105,200 160,175 215,145 270,118 325,96" 
-                          fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
-                
-                <!-- Data Nodes -->
-                <circle cx="50" cy="225" r="4" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
-                <text x="50" y="280" text-anchor="middle" fill="#99f6e4" font-size="10">'21</text>
-                
-                <circle cx="105" cy="200" r="4" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
-                <text x="105" y="280" text-anchor="middle" fill="#99f6e4" font-size="10">'22</text>
-                
-                <circle cx="160" cy="175" r="4" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
-                <text x="160" y="280" text-anchor="middle" fill="#99f6e4" font-size="10">'23</text>
-                
-                <circle cx="215" cy="145" r="4" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
-                <text x="215" y="280" text-anchor="middle" fill="#99f6e4" font-size="10">'24</text>
-                
-                <circle cx="270" cy="118" r="4" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
-                <text x="270" y="280" text-anchor="middle" fill="#99f6e4" font-size="10">'25</text>
-                
-                <circle cx="325" cy="96" r="6" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
-                <text x="325" y="280" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">'26</text>
-                <text x="325" y="80" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">585 GW</text>
-                
-                <!-- Bottom Stat Pills -->
-                <rect x="30" y="305" width="160" height="30" rx="6" fill="#134e4a"/>
-                <text x="110" y="324" text-anchor="middle" fill="#ccfbf1" font-size="10" font-weight="600">Solar PV: 432 GW (74%)</text>
-                
-                <rect x="210" y="305" width="160" height="30" rx="6" fill="#134e4a"/>
-                <text x="290" y="324" text-anchor="middle" fill="#ccfbf1" font-size="10" font-weight="600">Wind: 153 GW (26%)</text>
-            </svg>`
+            svgUrl: "/assets/infolens/svg/renewable-energy-capacity-expansion.svg"
         },
         {
             id: "semiconductor-ai-foundry-share",
@@ -279,49 +93,7 @@
             tags: ["semiconductors", "ai", "chips", "tsmc", "foundry", "technology"],
             likes: 220,
             views: 4120,
-            svgContent: `<svg viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" style="background:#13111c; border-radius:12px;">
-                <text x="20" y="34" fill="#a78bfa" font-size="15" font-weight="800" font-family="sans-serif">Sub-5nm Chip Foundry Share</text>
-                <text x="20" y="52" fill="#7c3aed" font-size="11" font-family="sans-serif">Global concentration of advanced AI accelerators</text>
-                
-                <!-- Semi-circle / Donut representation -->
-                <circle cx="200" cy="160" r="70" fill="none" stroke="#2e1065" stroke-width="32"/>
-                <circle cx="200" cy="160" r="70" fill="none" stroke="#a78bfa" stroke-width="32"
-                        stroke-dasharray="280 440" stroke-dashoffset="0"/>
-                <circle cx="200" cy="160" r="70" fill="none" stroke="#60a5fa" stroke-width="32"
-                        stroke-dasharray="79 440" stroke-dashoffset="-280"/>
-                <circle cx="200" cy="160" r="70" fill="none" stroke="#f43f5e" stroke-width="32"
-                        stroke-dasharray="52 440" stroke-dashoffset="-359"/>
-                <circle cx="200" cy="160" r="70" fill="none" stroke="#34d399" stroke-width="32"
-                        stroke-dasharray="29 440" stroke-dashoffset="-411"/>
-                
-                <text x="200" y="156" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900" font-family="sans-serif">&lt; 5nm</text>
-                <text x="200" y="172" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">FOUNDRY NODES</text>
-                
-                <!-- Breakdown Bars -->
-                <!-- Taiwan -->
-                <rect x="25" y="255" width="350" height="38" rx="8" fill="#1f1d2e" stroke="#2e1065"/>
-                <circle cx="45" cy="274" r="6" fill="#a78bfa"/>
-                <text x="60" y="278" fill="#ffffff" font-size="12" font-weight="700">Taiwan (TSMC)</text>
-                <text x="360" y="278" text-anchor="end" fill="#a78bfa" font-size="14" font-weight="800">64.0%</text>
-                
-                <!-- South Korea -->
-                <rect x="25" y="300" width="350" height="38" rx="8" fill="#1f1d2e" stroke="#2e1065"/>
-                <circle cx="45" cy="319" r="6" fill="#60a5fa"/>
-                <text x="60" y="323" fill="#ffffff" font-size="12" font-weight="700">South Korea (Samsung)</text>
-                <text x="360" y="323" text-anchor="end" fill="#60a5fa" font-size="14" font-weight="800">18.0%</text>
-                
-                <!-- United States -->
-                <rect x="25" y="345" width="350" height="38" rx="8" fill="#1f1d2e" stroke="#2e1065"/>
-                <circle cx="45" cy="364" r="6" fill="#f43f5e"/>
-                <text x="60" y="368" fill="#ffffff" font-size="12" font-weight="700">United States (Intel / TSMC AZ)</text>
-                <text x="360" y="368" text-anchor="end" fill="#f43f5e" font-size="14" font-weight="800">12.0%</text>
-                
-                <!-- Rest of World -->
-                <rect x="25" y="390" width="350" height="38" rx="8" fill="#1f1d2e" stroke="#2e1065"/>
-                <circle cx="45" cy="409" r="6" fill="#34d399"/>
-                <text x="60" y="413" fill="#ffffff" font-size="12" font-weight="700">Japan / EU / Others</text>
-                <text x="360" y="413" text-anchor="end" fill="#34d399" font-size="14" font-weight="800">6.0%</text>
-            </svg>`
+            svgUrl: "/assets/infolens/svg/semiconductor-ai-foundry-share.svg"
         },
         {
             id: "electoral-voter-deletion-form7",
@@ -339,41 +111,51 @@
             tags: ["elections", "voting", "voter-rights", "delhi", "human-rights"],
             likes: 284,
             views: 4560,
-            svgContent: `<svg viewBox="0 0 400 370" xmlns="http://www.w3.org/2000/svg" style="background:#181216; border-radius:12px;">
-                <text x="20" y="34" fill="#fb7185" font-size="15" font-weight="800" font-family="sans-serif">Form 7 Deletion Audits (2026)</text>
-                <text x="20" y="52" fill="#9f1239" font-size="11" font-family="sans-serif">Targeted electoral roll objection verification rates</text>
-                
-                <!-- Stat Boxes -->
-                <rect x="20" y="75" width="170" height="75" rx="10" fill="#29151e" stroke="#4c1d30"/>
-                <text x="35" y="102" fill="#fda4af" font-size="11" font-weight="700">TOTAL OBJECTIONS</text>
-                <text x="35" y="132" fill="#ffffff" font-size="24" font-weight="900">84,210</text>
-                
-                <rect x="210" y="75" width="170" height="75" rx="10" fill="#29151e" stroke="#4c1d30"/>
-                <text x="225" y="102" fill="#fda4af" font-size="11" font-weight="700">FALSE / DISMISSED</text>
-                <text x="225" y="132" fill="#fb7185" font-size="24" font-weight="900">91.4%</text>
-                
-                <!-- Constituency Bars -->
-                <text x="20" y="180" fill="#fecdd3" font-size="12" font-weight="700">Mustafabad (North East Delhi)</text>
-                <text x="380" y="180" text-anchor="end" fill="#f43f5e" font-size="12" font-weight="700">94.2% False</text>
-                <rect x="20" y="190" width="360" height="12" rx="6" fill="#29151e"/>
-                <rect x="20" y="190" width="339" height="12" rx="6" fill="#f43f5e"/>
-                
-                <text x="20" y="230" fill="#fecdd3" font-size="12" font-weight="700">Belagavi North (Karnataka)</text>
-                <text x="380" y="230" text-anchor="end" fill="#f43f5e" font-size="12" font-weight="700">89.8% False</text>
-                <rect x="20" y="240" width="360" height="12" rx="6" fill="#29151e"/>
-                <rect x="20" y="240" width="323" height="12" rx="6" fill="#f43f5e"/>
-                
-                <text x="20" y="280" fill="#fecdd3" font-size="12" font-weight="700">Dhubri & Goalpara (Assam)</text>
-                <text x="380" y="280" text-anchor="end" fill="#f43f5e" font-size="12" font-weight="700">92.6% False</text>
-                <rect x="20" y="290" width="360" height="12" rx="6" fill="#29151e"/>
-                <rect x="20" y="290" width="333" height="12" rx="6" fill="#f43f5e"/>
-                
-                <!-- Notice -->
-                <rect x="20" y="320" width="360" height="32" rx="6" fill="#4c0519"/>
-                <text x="200" y="340" text-anchor="middle" fill="#fecdd3" font-size="11" font-weight="600">Cross-verified via Door-to-Door Field Audits</text>
-            </svg>`
+            svgUrl: "/assets/infolens/svg/electoral-voter-deletion-form7.svg"
         }
     ];
+
+    // In-memory cache for fetched SVG text to enable 60fps pinch-to-zoom
+    const svgTextCache = new Map();
+
+    function loadSvgIntoModal(item, modalMediaPane) {
+        if (!modalMediaPane || !item) return;
+
+        if (item.svgContent) {
+            modalMediaPane.innerHTML = item.svgContent;
+            return;
+        }
+
+        if (svgTextCache.has(item.id)) {
+            modalMediaPane.innerHTML = svgTextCache.get(item.id);
+            return;
+        }
+
+        const svgUrl = item.svgUrl || `/assets/infolens/svg/${item.id}.svg`;
+        modalMediaPane.innerHTML = `
+            <div class="infolens-svg-loading">
+                <i class="fas fa-circle-notch fa-spin"></i>
+            </div>
+        `;
+
+        fetch(svgUrl)
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.text();
+            })
+            .then(svgText => {
+                svgTextCache.set(item.id, svgText);
+                if (currentActivePin && currentActivePin.id === item.id) {
+                    modalMediaPane.innerHTML = svgText;
+                }
+            })
+            .catch(err => {
+                console.warn('Failed to load full SVG markup, falling back to image preview:', err);
+                if (currentActivePin && currentActivePin.id === item.id) {
+                    modalMediaPane.innerHTML = `<img src="${svgUrl}" alt="${item.title}" style="width:100%;height:auto;display:block;border-radius:12px;">`;
+                }
+            });
+    }
 
     // State
     let currentCategory = 'all';
@@ -740,14 +522,21 @@
         }
 
         // Clean Pinterest editorial card layout: No likes, No saved, No download buttons
-        grid.innerHTML = filtered.map(item => `
+        grid.innerHTML = filtered.map(item => {
+            const svgUrl = item.svgUrl || `/assets/infolens/svg/${item.id}.svg`;
+            const aspectClass = item.aspectRatio ? `aspect-${item.aspectRatio}` : 'aspect-medium';
+            return `
             <div class="infolens-card" data-id="${item.id}">
-                <div class="infolens-card-media">
+                <div class="infolens-card-media ${aspectClass}">
                     <span class="infolens-card-pill-svg">SVG</span>
                     <div class="infolens-hover-overlay">
                         <span class="infolens-inspect-pill"><i class="fas fa-expand"></i> گرافک دیکھیں</span>
                     </div>
-                    ${item.svgContent}
+                    <img src="${svgUrl}" 
+                         loading="lazy" 
+                         decoding="async" 
+                         alt="${item.title}" 
+                         class="infolens-card-svg-preview">
                 </div>
                 <div class="infolens-card-body">
                     <div class="infolens-card-top-row">
@@ -765,7 +554,8 @@
                     </div>
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
     }
 
     // --- RENDER SUGGESTED INFOGRAPHICS GRID INSIDE MODAL (Pinterest Infinite Cycle) ---
@@ -790,14 +580,21 @@
 
         const topSuggestions = sortedItems.slice(0, 6);
 
-        suggestedGrid.innerHTML = topSuggestions.map(item => `
+        suggestedGrid.innerHTML = topSuggestions.map(item => {
+            const svgUrl = item.svgUrl || `/assets/infolens/svg/${item.id}.svg`;
+            const aspectClass = item.aspectRatio ? `aspect-${item.aspectRatio}` : 'aspect-medium';
+            return `
             <div class="infolens-card infolens-suggested-card" data-id="${item.id}">
-                <div class="infolens-card-media">
+                <div class="infolens-card-media ${aspectClass}">
                     <span class="infolens-card-pill-svg">SVG</span>
                     <div class="infolens-hover-overlay">
                         <span class="infolens-inspect-pill"><i class="fas fa-expand"></i> گرافک دیکھیں</span>
                     </div>
-                    ${item.svgContent}
+                    <img src="${svgUrl}" 
+                         loading="lazy" 
+                         decoding="async" 
+                         alt="${item.title}" 
+                         class="infolens-card-svg-preview">
                 </div>
                 <div class="infolens-card-body">
                     <div class="infolens-card-top-row">
@@ -815,7 +612,8 @@
                     </div>
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
     }
 
     // --- PINTEREST-STYLE LIGHTBOX MODAL ---
@@ -841,7 +639,9 @@
         if (!modalBackdrop) return;
 
         // 1. Populate visual & header
-        if (modalMediaPane) modalMediaPane.innerHTML = item.svgContent;
+        if (modalMediaPane) {
+            loadSvgIntoModal(item, modalMediaPane);
+        }
         if (modalCategory) modalCategory.textContent = item.categoryLabel || item.category;
         if (modalDate) modalDate.textContent = item.date || '';
         if (modalTitle) modalTitle.textContent = item.title;
@@ -992,15 +792,19 @@
             .then(data => {
                 if (Array.isArray(data) && data.length > 0) {
                     const cleanData = deduplicateInfolensItems(data);
+                    const currentIds = INFOLENS_DATA.map(x => x.id).join(',');
+                    const newIds = cleanData.map(x => x.id).join(',');
                     INFOLENS_DATA = cleanData;
-                    renderGrid();
+                    if (currentIds !== newIds) {
+                        renderGrid();
+                    }
                     if (currentActivePin) {
                         const updatedPin = INFOLENS_DATA.find(x => x.id === currentActivePin.id);
                         if (updatedPin) {
                             currentActivePin = updatedPin;
-                            const modalMediaPane = document.getElementById('infolens-modal-media-pane');
-                            if (modalMediaPane && updatedPin.svgContent) {
-                                modalMediaPane.innerHTML = updatedPin.svgContent;
+                            const modalMediaPane = document.getElementById('infolens-modal-svg');
+                            if (modalMediaPane) {
+                                loadSvgIntoModal(updatedPin, modalMediaPane);
                             }
                         }
                         renderSuggestedGrid(currentActivePin.id);

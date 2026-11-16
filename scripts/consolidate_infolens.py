@@ -323,6 +323,53 @@ def extract_svgs_from_article(file_path, cutoff_date=""):
         print(f"Error scanning article {file_path} for SVGs: {e}")
         return []
 
+def clean_and_namespace_svg(svg_str, item_id):
+    """
+    Cleans SVG markup, strips redundant comments and excessive whitespace,
+    and namespaces all local IDs (gradients, clipPaths, filters, etc.)
+    using item_id as a unique prefix to eliminate cross-SVG document collisions.
+    """
+    if not svg_str or not isinstance(svg_str, str):
+        return ""
+
+    # Strip HTML/XML comments
+    clean = re.sub(r'<!--[\s\S]*?-->', '', svg_str)
+
+    # Clean unique prefix from item_id
+    pfx = re.sub(r'[^a-zA-Z0-9]', '_', str(item_id)).strip('_').lower()
+    if not pfx:
+        pfx = "svg"
+
+    # Identify all IDs defined in the SVG
+    ids = set(re.findall(r'\bid=[\'"]([^\'"]+)[\'"]', clean))
+    sorted_ids = sorted(ids, key=len, reverse=True)
+
+    for old_id in sorted_ids:
+        # Avoid double-prefixing
+        if old_id.startswith(f"{pfx}_"):
+            continue
+        new_id = f"{pfx}_{old_id}"
+        # Replace id="..." definitions
+        clean = re.sub(rf'\bid=([\'"]){re.escape(old_id)}\1', rf'id=\1{new_id}\1', clean)
+        # Replace url(#...) usages (with or without quotes inside url())
+        clean = re.sub(rf'url\(\s*[\'"]?#{re.escape(old_id)}[\'"]?\s*\)', f'url(#{new_id})', clean)
+        # Replace href="#..." or xlink:href="#..."
+        clean = re.sub(rf'\bhref=([\'"])#{re.escape(old_id)}\1', rf'href=\1#{new_id}\1', clean)
+        clean = re.sub(rf'\bxlink:href=([\'"])#{re.escape(old_id)}\1', rf'xlink:href=\1#{new_id}\1', clean)
+
+    # Ensure xmlns attribute exists on root <svg>
+    if 'xmlns="http://www.w3.org/2000/svg"' not in clean and '<svg' in clean:
+        clean = re.sub(r'<svg\b', '<svg xmlns="http://www.w3.org/2000/svg"', clean, count=1)
+
+    # Auto-escape unescaped ampersands and less-than signs for strict standalone XML parsing
+    clean = re.sub(r'&(?!(?:[a-zA-Z]+|#\d+|#x[a-fA-F0-9]+);)', '&amp;', clean)
+    clean = re.sub(r'<(?![a-zA-Z/!?])', '&lt;', clean)
+
+    # Normalize whitespace inside markup
+    clean = re.sub(r'[\r\n\t]+', ' ', clean)
+    clean = re.sub(r'\s{2,}', ' ', clean).strip()
+    return clean
+
 def write_article_svg_markdown(item, dest_path):
     """
     Writes a standalone markdown file for an extracted article SVG inside _infolens/
@@ -368,6 +415,8 @@ def main():
     parser.add_argument("--dest-json", default="./infolens.json", help="Path to write infolens.json")
     parser.add_argument("--dest-site-json", default="./_site/infolens.json", help="Path to write _site/infolens.json if present")
     parser.add_argument("--dest-collection", default="./_infolens", help="Jekyll _infolens collection directory")
+    parser.add_argument("--dest-svg-dir", default=None, help="Directory to save prebuilt standalone static .svg files")
+    parser.add_argument("--dest-site-svg-dir", default=None, help="Directory in _site to save static .svg files if present")
     parser.add_argument("--days", type=int, default=60, help="Max infographic age in days (default: 60)")
     args = parser.parse_args()
 
@@ -486,7 +535,43 @@ def main():
 
     infographics.sort(key=sort_infolens_key, reverse=True)
 
-    # 4. Copy / Write to Jekyll collection directory (_infolens)
+    # 4. Resolve destination directories for prebuilt standalone SVGs
+    dest_json_dir = os.path.dirname(os.path.abspath(args.dest_json))
+    svg_dir = os.path.abspath(args.dest_svg_dir) if args.dest_svg_dir else os.path.join(dest_json_dir, "assets", "infolens", "svg")
+    os.makedirs(svg_dir, exist_ok=True)
+    svg_dest_dirs = [svg_dir]
+
+    if args.dest_site_svg_dir:
+        svg_dest_dirs.append(os.path.abspath(args.dest_site_svg_dir))
+    elif args.dest_site_json:
+        site_json_dir = os.path.dirname(os.path.abspath(args.dest_site_json))
+        if os.path.exists(site_json_dir):
+            site_svg_dir = os.path.join(site_json_dir, "assets", "infolens", "svg")
+            svg_dest_dirs.append(site_svg_dir)
+
+    for d in svg_dest_dirs:
+        os.makedirs(d, exist_ok=True)
+
+    # 5. Namespace, optimize, and save each SVG as a prebuilt static file
+    saved_svg_count = 0
+    for item in infographics:
+        item_id = item["id"]
+        optimized_svg = clean_and_namespace_svg(item.get("svgContent", ""), item_id)
+        item["svgContent"] = optimized_svg
+        item["svgUrl"] = f"/assets/infolens/svg/{item_id}.svg"
+
+        for d in svg_dest_dirs:
+            svg_file_path = os.path.join(d, f"{item_id}.svg")
+            try:
+                with open(svg_file_path, "w", encoding="utf-8") as f:
+                    f.write(optimized_svg)
+            except Exception as e:
+                print(f"Error saving prebuilt SVG to {svg_file_path}: {e}")
+        saved_svg_count += 1
+
+    print(f"Prebuilt standalone SVGs saved: {saved_svg_count} to {svg_dir}")
+
+    # 6. Copy / Write to Jekyll collection directory (_infolens)
     if args.dest_collection:
         os.makedirs(args.dest_collection, exist_ok=True)
         for existing in os.listdir(args.dest_collection):
@@ -503,16 +588,17 @@ def main():
                     dest_path = os.path.join(args.dest_collection, os.path.basename(src_path))
                     shutil.copy2(src_path, dest_path)
 
-    # 5. Write to infolens.json (for client-side masonry grid)
+    # 7. Write lean infolens.json (for client-side masonry grid - fast < 10KB)
+    # Excludes heavy raw svgContent since each item now has a fast, cacheable svgUrl
     output_items = []
     for item in infographics:
-        cleaned = {k: v for k, v in item.items() if not k.startswith('_')}
+        cleaned = {k: v for k, v in item.items() if not k.startswith('_') and k != 'svgContent'}
         output_items.append(cleaned)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.dest_json)), exist_ok=True)
     with open(args.dest_json, 'w', encoding='utf-8') as f:
         json.dump(output_items, f, ensure_ascii=False, indent=2)
-    print(f"Successfully generated {args.dest_json} ({len(output_items)} items)")
+    print(f"Successfully generated lean {args.dest_json} ({len(output_items)} items)")
 
     if args.dest_site_json:
         site_dir = os.path.dirname(os.path.abspath(args.dest_site_json))

@@ -57,6 +57,7 @@ upgrade-plans/
 # --- Article Staging & InfoLens ---
 _article_repos/
 _infolens/
+assets/infolens/
 
 __pycache__/
 *.pyc

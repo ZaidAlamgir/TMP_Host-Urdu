@@ -163,6 +163,10 @@ html.dark-mode #login-icon-svg svg {
     stroke: var(--dark-text-primary) !important;
 }
 
+html.dark-mode .tmp-masthead-logo {
+    --tmp-masthead-accent: var(--dark-accent-primary);
+}
+
 html.dark-mode .index-menu-overlay {
     background-color: rgba(17, 24, 39, 0.95); /* Dark with blur */
 }
@@ -504,6 +508,17 @@ html.dark-mode .plan-summary {
 
 html.dark-mode li {
     color: var(--dark-text-primary) !important;
+}
+
+/* --- Google Preferred Source Pill Button (Dark Mode) --- */
+html.dark-mode .preferred-source-btn {
+    background-color: var(--dark-bg-secondary) !important;
+    border-color: var(--dark-border-color) !important;
+    color: var(--dark-text-primary) !important;
+}
+html.dark-mode .preferred-source-btn:hover {
+    background-color: var(--dark-bg-tertiary) !important;
+    border-color: var(--dark-accent-primary) !important;
 }
  
 html.dark-mode .plan-price,

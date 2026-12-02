@@ -55,6 +55,89 @@
         return colors[index];
     }
 
+    function generateMastheadLogoHTML() {
+        return `
+            <a href="${PATHS.ROOT}" class="logo tmp-masthead-logo" dir="ltr" aria-label="The Urdu Post">
+                <svg class="vector-animation" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+                    <defs><filter id="glow"><feGaussianBlur stdDeviation="3.5" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                    <rect x="50" y="50" width="100" height="100" fill="#3498db" class="square"/>
+                    <text x="50%" y="50%" text-anchor="middle" dy=".3em" class="tmp-text">TMP</text>
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#3498db" stroke-width="2"/>
+                </svg>
+                <span class="logo-brand-wrap">
+                    <span class="logo-live-text"><span class="logo-init logo-init-t">T</span><span class="logo-rest">he</span> <span class="logo-init logo-init-m">U</span><span class="logo-rest">rdu</span> <span class="logo-init logo-init-p">P</span><span class="logo-rest">ost</span></span>
+                    <span class="logo-tmp-rule" aria-hidden="true"></span>
+                </span>
+            </a>
+        `;
+    }
+
+    function computeMastheadOffsets() {
+        const logos = document.querySelectorAll('#header-placeholder .tmp-masthead-logo');
+        logos.forEach(logo => {
+            const wrap = logo.querySelector('.logo-brand-wrap');
+            if (!wrap) return;
+            const t = wrap.querySelector('.logo-init-t');
+            const m = wrap.querySelector('.logo-init-m');
+            const p = wrap.querySelector('.logo-init-p');
+            if (!t || !m || !p) return;
+
+            const wrapWidth = wrap.offsetWidth;
+            if (!wrapWidth) return;
+
+            const wT = t.offsetWidth;
+            const wM = m.offsetWidth;
+            const wP = p.offsetWidth;
+            const gap = Math.max(2, Math.round(wM * 0.1));
+            const totalTmpWidth = wT + gap + wM + gap + wP;
+            const startX = (wrapWidth - totalTmpWidth) / 2;
+
+            const txT = startX - t.offsetLeft;
+            const txM = (startX + wT + gap) - m.offsetLeft;
+            const txP = (startX + wT + gap + wM + gap) - p.offsetLeft;
+
+            logo.style.setProperty('--tx-logo', `${txT.toFixed(2)}px`);
+            logo.style.setProperty('--tx-t', `${txT.toFixed(2)}px`);
+            logo.style.setProperty('--tx-m', `${txM.toFixed(2)}px`);
+            logo.style.setProperty('--tx-p', `${txP.toFixed(2)}px`);
+            logo.style.setProperty('--tmp-rule-w', `${Math.round(totalTmpWidth + 10)}px`);
+        });
+    }
+
+    function updateHeaderScrollState() {
+        const header = document.querySelector('#header-placeholder .header');
+        if (!header) return;
+        const scrolled = (window.scrollY || window.pageYOffset || 0) > 15;
+        header.classList.toggle('is-scrolled', scrolled);
+    }
+
+    let scrollListenerAttached = false;
+    function attachHeaderScrollListener() {
+        if (!scrollListenerAttached) {
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(() => {
+                        updateHeaderScrollState();
+                        ticking = false;
+                    });
+                }
+            }, { passive: true });
+            window.addEventListener('resize', () => {
+                requestAnimationFrame(computeMastheadOffsets);
+            }, { passive: true });
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    computeMastheadOffsets();
+                });
+            }
+            scrollListenerAttached = true;
+        }
+        computeMastheadOffsets();
+        updateHeaderScrollState();
+    }
+
     function generateCategoryDropdownHTML() {
         const categories = [
             // Original Categories
@@ -165,15 +248,7 @@
                         </button>
                     </div>
                     <div class="header-center">
-                        <a href="${PATHS.ROOT}" class="logo">
-                            <svg class="vector-animation" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
-                                <defs><filter id="glow"><feGaussianBlur stdDeviation="3.5" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-                                <rect x="50" y="50" width="100" height="100" fill="#3498db" class="square"/>
-                                <text x="50%" y="50%" text-anchor="middle" dy=".3em" class="tmp-text">TMP</text>
-                                <circle cx="100" cy="100" r="80" fill="none" stroke="#3498db" stroke-width="2"/>
-                            </svg>
-                            <span class="logo-text">The Urdu Post</span>
-                        </a>
+                        ${generateMastheadLogoHTML()}
                     </div>
                     <div class="header-right">
                         <a href="${mainIconLink}" class="user-icon-link">
@@ -217,7 +292,9 @@
 
         headerPlaceholder.innerHTML = supabaseHeaderHTML;
         updateProfileUI(user);
-        attachMenuLogic(); 
+        attachMenuLogic();
+        computeMastheadOffsets();
+        updateHeaderScrollState();
     }
 
     // --- RENDER FUNCTION: WRITER (CMS) HEADER ---
@@ -248,15 +325,7 @@
                         </button>
                     </div>
                     <div class="header-center">
-                        <a href="${PATHS.ROOT}" class="logo">
-                             <svg class="vector-animation" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
-                                <defs><filter id="glow"><feGaussianBlur stdDeviation="3.5" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-                                <rect x="50" y="50" width="100" height="100" fill="#3498db" class="square"/>
-                                <text x="50%" y="50%" text-anchor="middle" dy=".3em" class="tmp-text">TMP</text>
-                                <circle cx="100" cy="100" r="80" fill="none" stroke="#3498db" stroke-width="2"/>
-                            </svg>
-                            <span class="logo-text">The Urdu Post</span>
-                        </a>
+                        ${generateMastheadLogoHTML()}
                     </div>
                     <div class="header-right">
                         <a id="writer-login-btn" class="user-icon-link" href="#" title="Writer Login">
@@ -306,6 +375,8 @@
         }
 
         attachMenuLogic();
+        computeMastheadOffsets();
+        updateHeaderScrollState();
     }
 
     function attachMenuLogic() {
@@ -496,6 +567,7 @@
         } else {
             initializeSupabaseHeader(forceRerender);
         }
+        attachHeaderScrollListener();
     }
     document.addEventListener('turbo:load', function() {
         initHeaderFlow();

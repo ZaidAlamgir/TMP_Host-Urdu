@@ -120,6 +120,10 @@ export async function onRequest(context) {
       .article-image-caption { font-family: 'Noto Sans Arabic', Tahoma, sans-serif; font-size: 14px; color: #6b7280; margin-top: 0.5rem; text-align: center; }
       .share-btn { background: #f3f4f6; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #374151; font-size: 14px; transition: background 0.2s; }
       .share-btn:hover { background: #e5e7eb; }
+      .article-meta-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .preferred-source-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; box-sizing: border-box; padding: 0 10px; border-radius: 9999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #1f2937; font-family: 'Inter', sans-serif; text-decoration: none; white-space: nowrap; direction: ltr; transition: background 0.15s, border-color 0.15s; }
+      .preferred-source-label { display: flex; flex-direction: column; justify-content: center; font-size: 10px; font-weight: 600; line-height: 1.12; text-align: left; }
+      .preferred-source-btn:hover { background: #eff6ff; border-color: #4285F4; color: #111827; }
       @media (max-width: 768px) {
         .article-headline { font-size: 26px; line-height: 1.7; }
         .article-subheadline { font-size: 17px; }
@@ -132,6 +136,8 @@ export async function onRequest(context) {
       html.dark-mode .article-meta .author-name { color: #f3f4f6 !important; }
       html.dark-mode .article-tags .tag { background-color: #7f1d1d !important; color: #fca5a5 !important; }
       html.dark-mode .share-btn { background: #374151 !important; color: #e5e7eb !important; }
+      html.dark-mode .preferred-source-btn { background: #1f2937 !important; border-color: #4b5563 !important; color: #f9fafb !important; }
+      html.dark-mode .preferred-source-btn:hover { background: #374151 !important; border-color: #60a5fa !important; }
     </style>
 
     <div class="article-container" dir="rtl">
@@ -147,7 +153,19 @@ export async function onRequest(context) {
               <span class="author-name">تحریر: ${escapeHtml(authorName)}</span> • 
               <time class="publish-date" datetime="${dateXml}">${dateFormatted}</time>
             </div>
-            <div>
+            <div class="article-meta-actions">
+              <a href="https://www.google.com/preferences/source?q=theurdupost.tmpnews.com" target="_blank" rel="noopener noreferrer" data-turbo="false" dir="ltr" class="preferred-source-btn" title="Add The Urdu Post as a Preferred Source on Google" aria-label="Add The Urdu Post as a Preferred Source on Google">
+                <svg viewBox="0 0 24 24" width="15" height="15" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                <span class="preferred-source-label">
+                  <span>Add the TMPnews as a</span>
+                  <span>Preferred Source</span>
+                </span>
+              </a>
               <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href); alert('لنک کاپی ہو گیا!');" title="شیئر کریں"><i class="fas fa-share-alt"></i></button>
             </div>
           </div>
@@ -267,7 +285,8 @@ function escapeHtml(str) {
 
 function renderMarkdown(md) {
   if (!md) return '';
-  let html = md.replace(/!\[(.*?)\]\((.*?)\)/g, '<figure class="article-figure"><img src="$2" alt="$1" loading="lazy" decoding="async"><figcaption class="article-image-caption">$1</figcaption></figure>');
+  let cleanMd = md.replace(/(?:\s*<br\s*\/?>\s*){2,}/gi, '\n\n');
+  let html = cleanMd.replace(/!\[(.*?)\]\((.*?)\)/g, '<figure class="article-figure"><img src="$2" alt="$1" loading="lazy" decoding="async"><figcaption class="article-image-caption">$1</figcaption></figure>');
   html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">$1</a>');
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
@@ -281,7 +300,7 @@ function renderMarkdown(md) {
       if (p.startsWith('## ')) return `<h2>${p.slice(3)}</h2>`;
       if (p.startsWith('# ')) return `<h2>${p.slice(2)}</h2>`;
       if (p.startsWith('> ')) return `<blockquote class="speech-box">${p.slice(2)}</blockquote>`;
-      if (p.startsWith('<figure') || p.startsWith('<table') || p.startsWith('<div')) return p;
+      if (p.startsWith('<figure') || p.startsWith('<table') || p.startsWith('<div') || p.startsWith('<blockquote') || p.startsWith('<h')) return p;
       return `<p>${p.replace(/\n/g, '<br>')}</p>`;
     })
     .join('\n');

@@ -342,14 +342,17 @@
                     </button>
                 </div>
                 <div class="header-center">
-                    <a href="{{ '/' | relative_url }}" class="logo">
+                    <a href="{{ '/' | relative_url }}" class="logo tmp-masthead-logo" dir="ltr" aria-label="The Urdu Post">
                         <svg class="vector-animation" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
                             <defs><filter id="glow"><feGaussianBlur stdDeviation="3.5" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
                             <rect x="50" y="50" width="100" height="100" fill="#3498db" class="square"/>
                             <text x="50%" y="50%" text-anchor="middle" dy=".3em" class="tmp-text">TMP</text>
                             <circle cx="100" cy="100" r="80" fill="none" stroke="#3498db" stroke-width="2"/>
                         </svg>
-                        <span class="logo-text">The Urdu Post</span>
+                        <span class="logo-brand-wrap">
+                            <span class="logo-live-text"><span class="logo-init logo-init-t">T</span><span class="logo-rest">he</span> <span class="logo-init logo-init-m">U</span><span class="logo-rest">rdu</span> <span class="logo-init logo-init-p">P</span><span class="logo-rest">ost</span></span>
+                            <span class="logo-tmp-rule" aria-hidden="true"></span>
+                        </span>
                     </a>
                 </div>
                 <div class="header-right">

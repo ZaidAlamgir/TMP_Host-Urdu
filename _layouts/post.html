@@ -916,7 +916,8 @@ layout: default
                         </div>
                     <time class="publish-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
                 </div>
-                <div>
+                <div class="article-meta-actions">
+                    {% include google-preferred-source.html %}
                     <button id="native-share-button" class="share-btn" title="Share article"><i class="fas fa-share-alt"></i></button>
                 </div>
             </div>

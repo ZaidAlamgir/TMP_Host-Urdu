@@ -1,6 +1,6 @@
-const CORE_CACHE = 'tmp-core-v48';
-const ARTICLE_CACHE = 'tmp-articles-v48';
-const ASSET_CACHE = 'tmp-assets-v48';
+const CORE_CACHE = 'tmp-core-v49';
+const ARTICLE_CACHE = 'tmp-articles-v49';
+const ASSET_CACHE = 'tmp-assets-v49';
 const CORE_ASSETS = [
     '/offline.html',  
     'https://author.tmpnews.com/profile/tmpnews.webp',     
